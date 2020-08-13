@@ -141,7 +141,7 @@ Now, we can use `storms` again for a sample plot of our results.
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
-If we wish to plot over a map, we can do so in using the example function given below. 
+If we wish to plot over a map, we can do so using one like the example function given below.
 ```python
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
@@ -151,4 +151,4 @@ Lastly, we can also compute characteristics of these storms by supplying some ad
 storm_chars = qu.quantify(tracked_storms, precip_data, lat_data, long_data, 3, 16)
 ```
 
-Hope that helps!
+Hope this helps!
