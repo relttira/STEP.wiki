@@ -1,5 +1,5 @@
 ## Implementation Details
-This section of the wiki describes and documents the algorithms central to the application -- *[identification](https://github.com/bkleeman/STEP-suggestions/wiki/Implementation-Details#identification)*, *[tracking](https://github.com/bkleeman/STEP-suggestions/wiki/Implementation-Details#tracking)*, and *[quantification](https://github.com/bkleeman/STEP-suggestions/wiki/Implementation-Details#quantification)*.
+This section of the wiki describes and documents the algorithms central to the package –– *[identification](https://github.com/relttira/STEP/wiki/Implementation-Details#identification)*, *[tracking](https://github.com/relttira/STEP/wiki/Implementation-Details#tracking)*, and *[quantification](https://github.com/relttira/STEP/wiki/Implementation-Details#quantification)*.
 
 ### Identification
 
