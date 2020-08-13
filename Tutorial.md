@@ -20,29 +20,36 @@ Now, let's set a precipitation threshold constant.
 THRESHOLD = 0.6 
 ```
 
+Next, move the tutorial's precipitation data to our project's directory. Once we've done this, we can load it as shown below. We may of course want to read-in some data from a .nc file. This will be covered later in the tutorial!
+```python
+precip_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
+```
 
-filled_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
+# With our previously defined precipitation threshold, we can use Numpy to help us remove the data we don't wish to use in our calculations.
+```python
+data_with_threshold = np.where(precip_data < THRESHOLD, 0, precip_data)
+```
 
-# generate binary tutorial_data to work with if we wish (though this is not necessary)
-binary_data = np.where(filled_data < THRESHOLD, 0, 1)
+If we want, we can see and save a plot of the precipitation intensities using the visualization function `intensities`. But first, we need to give decide on a colormap for our intensity plot.
 
-# and generate filled precipitation tutorial_data
-# this may also be used for the identification algorithm
-precip_data = np.where(filled_data < THRESHOLD, 0, filled_data)
-
-# if we want, we can see and save a plot of the precipitation intensities using show_save_
-# first, we need to give decide on a colormap for our intensity plot
+Let's go with this one!
+```python
 cmap = plt.get_cmap('gnuplot').reversed()
+```
 
-# let's specify a title, unit, start time, and only show the image
+Now that we're all set to plot, let's specify a title, unit, and start time. In addition, let's just show the image for now.
+```python
 viz.intensities(precip_data, cmap, 'Precipitation Intensities 1996',
                            'mm (3h\N{SUPERSCRIPT MINUS}\N{SUPERSCRIPT ONE})', start_time=1, show_save='show')
+```
 
-# now, to identify storms we first need to construct a custom structural set (most likely a disk)
+Now, to identify storms we first need to construct a custom structural set (most likely a disk). We can use Nummpy and scikit-image to do this. For more information on creating such a disk, check out the [scikit-image docs](https://scikit-image.org/docs/dev/api/skimage.draw.html#skimage.draw.disk).
+```python
 struct = np.zeros((16, 16))
 rr, cc = draw.disk((7.5, 7.5), radius=8.5)
 struct[rr, cc] = 1
 # https://stackoverflow.com/a/41495033
+```
 
 # if we need to find an appropriate precipitation threshold, we can create a histogram from the tutorial_data to aid in finding a
 # precipitation threshold
@@ -93,10 +100,11 @@ data = nc.Dataset(file)
 lat_data = data['XLAT'][:]
 long_data = data['XLONG'][:]
 
-# if we wish to plot over a map, we can do so in a similar fashion to the example function given by the following
-# NOTE: this precipitation tutorial_data and corresponding lat/long tutorial_data are provided south to north, so when plotted on a map
-# with this orientation, the y axis must be inverted
+If we wish to plot over a map, we can do so in a similar fashion to the example function given by the following. Note, this precipitation tutorial_data and corresponding lat/long tutorial_data are provided south to north, so when plotted on a map with this orientation, the y axis must be inverted.
+
+```python
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
+```
 
 # now we can also compute characteristics of these storms by supplying some additional information about the tutorial_data
 # since the central location also depends on lat/long tutorial_data, we must interpret these results with the orientation of our
