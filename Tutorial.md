@@ -132,7 +132,7 @@ Now, we can use `storms` again for a sample plot of our results.
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
-If we wish to plot over a map, we can do so using a function like the example one given below. 
+If we wish to plot over a map, we can do so using a function like the example one used below. 
 
 But first, let's give our data a flip just for practice. It's important to remember that when transforming data, we need to make sure we perform the same transformation on any data we might use in the future. We'll do so on the following.
 ```python
