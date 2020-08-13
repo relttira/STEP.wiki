@@ -50,7 +50,7 @@ THRESHOLD = 0.6
 
 With our previously defined precipitation threshold, we can use Numpy to help us remove the data we don't wish to use in our calculations.
 ```python
-data_with_threshold = np.where(precip_data < THRESHOLD, 0, precip_data)
+trimmed_data = np.where(precip_data < THRESHOLD, 0, precip_data)
 ```
 
 If we want, we can see and save a plot of the precipitation intensities using the visualization function `intensities`. But first, we need to give decide on a Matplotlib colormap for our intensity plot.
@@ -83,7 +83,7 @@ if trimmed_data.ndim == 2:
 
 To compute the identification algorithm, we simply supply our data and our morphological structure.
 ```python
-labeled_maps = idf.identify(binary_data, struct)
+labeled_maps = idf.identify(trimmed_data, struct)
 ```
 
 To see the results of our work, we can use the visualization function `storms`, but first let's try a different colormap.
@@ -140,12 +140,17 @@ Now, we can use `storms` again for a sample plot of our results.
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
+Just for practice, let's flip our data.
+tracked_storms = np.flip(tracked_storms, 1)
+lat_data = np.flip(lat_data, 1)
+trimmed_data = np.flip(trimmed_data, 1)
+
 If we wish to plot over a map, we can do so using one like the example function given below.
 ```python
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
 
-Lastly, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. 
+Lastly, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`.
 ```python
 storm_chars = qu.quantify(tracked_storms, precip_data, lat_data, long_data, 3, 16)
 ```
