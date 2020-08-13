@@ -15,10 +15,36 @@ from skimage import draw
 import tracking as tr`
 ```
 
-Next, place the tutorial's data directory in our project's directory. Once we've done this, we can load it as shown below. We may of course want to read-in some data from a .nc file. This will be covered later in the tutorial!
+Next, place `STEP/example_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
 ```python
 precip_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
 ```
+
+We can also read-in data from an .nc file like so. In this case, we extract the corresponding latitude and longitude data.
+```python
+file = 'tutorial_data/lat_long_1996.nc'
+data = nc.Dataset(file)
+lat_data = data['XLAT'][:]
+long_data = data['XLONG'][:]
+```
+Before we move on, it's important to get a good idea of the geographical orientation of our data.  If we take a look at the latitude and longitude data, we'll find that our precipitation is situated in and around the United States and Canada. Importantly though, both are given with the common orientation:
+| |  |  |  |  |
+|-- |--|--|--|--|
+| |  | South|  |
+| |West  |  | East |
+| |  | North |  |
+| |  |  |  |  |
+
+This doesn't affect on how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. 
+
+Let's give our data a flip for practice.
+```python
+precip_data = np.flip(precip_data, 1)
+lat_data = np.flip(lat_data, 1)
+long_data = np.flip(long_data, 1)
+```
+
+But enough of that now, let's start using the package.
 
 If we need to find an appropriate precipitation threshold, we can create a histogram from the `precip_data` to aid in finding a precipitation threshold.
 ```python
@@ -42,7 +68,7 @@ Let's go with this one!
 cmap = plt.get_cmap('gnuplot').reversed()
 ```
 
-Now that we're all set to plot, let's specify a title, unit, and start time. In addition, let's just show the image for now.
+Now that we're all set to plot, let's specify a title, unit, and start time. Also, let's just show the image for now.
 ```python
 viz.intensities(precip_data, cmap, 'Precipitation Intensities 1996',
                            'mm (3h\N{SUPERSCRIPT MINUS}\N{SUPERSCRIPT ONE})', start_time=1, show_save='show')
@@ -56,19 +82,19 @@ struct[rr, cc] = 1
 # https://stackoverflow.com/a/41495033
 ```
 
-The algorithms take 3d (Time x Rows x Cols) arrays, so if we have a 2d array, we need to reshape it to include a phony
-third dimension. We'll be fine without doing so here though.
+The algorithms take 3D (Time x Rows x Cols) arrays, so if we have a 2D array, we need to reshape it to include a phony
+third dimension; we'll be fine without doing so here though.
 ```python
 if trimmed_data.ndim == 2:
    trimmed_data = trimmed_data.reshape(1, trimmed_data.shape[0], trimmed_data.shape[1])
 ```
 
-To compute the identification algorithm, we simply supply our data and our morphological structure
+To compute the identification algorithm, we simply supply our data and our morphological structure.
 ```python
 labeled_maps = idf.identify(binary_data, struct)
 ```
 
-To see the results of our work, we can use visualization function `storms`, but first let's try a different colormap.
+To see the results of our work, we can use the visualization function `storms`, but first let's try a different colormap.
 ```python
 cmap = plt.get_cmap('hsv')
 ```
@@ -83,7 +109,7 @@ To save the result as a handy Numpy array, we can use Numpy save
 np.save('labeled_maps.npy', labeled_maps)
 ```
 
-And to load it, we can use np load as we did above to read-in our data.
+And load it, just like we did above to read-in our precipitation data.
 ```python
 labeled_maps = np.load('labeled_maps.npy', allow_pickle=True)
 ```
@@ -93,19 +119,19 @@ Now, let's track our identified storms, but first, we might want to keep a copy 
 id_result = copy.deepcopy(labeled_maps)
 ```
 
-We can track storms by supplying the necessary data and user-specified value –– again, see [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on this.
+We can track storms by supplying the necessary data and user-specified values –– again, see [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on this.
 
 If we're still figuring out the optimal parameter values for our data, we can turn `test` on, which prints information about the decisions the algorithm is making, which in turn can help us tune our parameters. *Note, the result of this calculation is provided below, so the user does not have to wait, since storm tracking is very computationally expensive and will take a good while.*
 ```python
 tracked_storms = tr.track(labeled_maps, precip_data, 0.7, 0.003, 18.6, test=True)
 ```
 
-Once again we can save this if we're happy with the result - this is probably a good idea. 
+Once again we can save this if we're happy with the result –– this is probably a good idea. 
 ```python
 np.save('tracked_storms_1996.npy', tracked_storms)
 ```
 
-Let's load the result of the calculation above to save time
+Let's load the result of the calculation above to save time.
 ```python
 tracked_storms = np.load('tutorial_data/tracked_storms_1996.npy', allow_pickle=True)
 ```
@@ -115,22 +141,12 @@ Now, we can use `storms` again for a sample plot of our results.
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
-If we wish to quantify our storm tracking results or these over a map, we can read in latitude and longtitude data from an .nc file like so.
-```python
-file = 'tutorial_data/lat_long_1996.nc'
-data = nc.Dataset(file)
-lat_data = data['XLAT'][:]
-long_data = data['XLONG'][:]
-```
-
-If we wish to plot over a map, the user can do so in a similar fashion to the example function given below. 
-
-As it turns out, the precipitation data and corresponding lat/long data are given south to north on the y axis, so when plotted on a map with this orientation, the y axis must be inverted.
+If we wish to plot over a map, we can do so in using the example function given below. 
 ```python
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
 
-Now, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. Since the central location also depends on lat/long data, we must interpret these results with the orientation of our plot over a map in mind.
+Now, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. 
 ```python
 storm_chars = qu.quantify(tracked_storms, precip_data, lat_data, long_data, 3, 16)
 ```
