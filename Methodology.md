@@ -1,6 +1,6 @@
 ## Methodology
 
-The novel algorithms provided in the package are given here in high-level overview form. For detailed implementation outlines, please see the associated files `identification.py`, `tracking.py`, and `quantification.py`.
+The novel algorithms provided in the package are given here in high-level overview form. For detailed implementation outlines, please see the associated files `identification.py`, `tracking.py`, and `quantification.py`. For more information on the plotting functions given in `visualization.py` please the comments therein.
 
 ### Identification
 
@@ -54,7 +54,7 @@ Due to the nature of the double summation, a vectorized solution is crucial here
  
 ### Physical Characteristics
  
-Once rainstorm events have been tracked through time, we are able to characterize each individual rainstorm event with four metrics: duration, size, mean intensity, and central location.
+Once rainstorm events have been tracked through time, we are able to characterize each individual rainstorm event with four metrics: duration, size, mean intensity, and central location. In the case of central location, review its explanation in the original publication and the usage notes given in the Implementation Details.
 
 #### Duration
  - Create a new dictionary.
