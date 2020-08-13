@@ -1,5 +1,7 @@
-Welcome to the STEP tutorial! 
+Welcome to the STEP tutorial! Here we give some examples of how to use the package to help users get started. Please see the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on function specifics and some general usage tips.
 
+
+First, let's go ahead and import STEP. (Obviously update below)
 ```python
 import copy
 import identification as idf
@@ -13,29 +15,12 @@ from skimage import draw
 import tracking as tr`
 ```
 
-"""
-Here we give some package use examples to help get the user get started. Please see the README and function docstrings 
-for details about function usage.
-"""
+Now, let's set a precipitation threshold constant.
+```python
+THRESHOLD = 0.6 
+```
 
-# first, let's set a precipitation threshold constant
-THRESHOLD = 0.6   # WAS 0.075 FOR NICE 1995 ID RUN
 
-# # and open some precipitation tutorial_data
-# file = 'tutorial_data/1996_CCSMBC_3hr_rain_tend.nc'
-# tutorial_data = nc.Dataset(file)
-#
-# # select a temporal subset of the tutorial_data
-# rain_exp_data = tutorial_data['rain_exp'][1:6]
-# rain_con_data = tutorial_data['rain_con'][1:6]
-#
-# # if we are given both large scale and convective precipitation tutorial_data, add these element-wise
-# test_data = rain_exp_data + rain_con_data
-#
-# # if we are given tutorial_data with a mask, fill masked values with 0
-# filled_data = test_data.filled(0)
-
-# FOR BEN:
 filled_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
 
 # generate binary tutorial_data to work with if we wish (though this is not necessary)
