@@ -133,9 +133,11 @@ viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
 Just for practice, let's give our data a flip.
+```python
 tracked_storms = np.flip(tracked_storms, 1)
 lat_data = np.flip(lat_data, 1)
 trimmed_data = np.flip(trimmed_data, 1)
+```
 
 If we wish to plot over a map, we can do so using one like the example function given below.
 ```python
