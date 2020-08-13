@@ -27,24 +27,16 @@ data = nc.Dataset(file)
 lat_data = data['XLAT'][:]
 long_data = data['XLONG'][:]
 ```
+
 Before we move on, it's important to get a good idea of the geographical orientation of our data.  If we take a look at the latitude and longitude data, we'll find that our precipitation is situated in and around the United States and Canada. Importantly though, both are given with the common orientation:
 | |  |  |  |  |
 |-- |--|--|--|--|
-| |  | South|  |
-| |West  |  | East |
+| |  | South |  |
+| | West |  | East |
 | |  | North |  |
 | |  |  |  |  |
 
-This doesn't affect on how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. 
-
-Let's give our data a flip for practice.
-```python
-precip_data = np.flip(precip_data, 1)
-lat_data = np.flip(lat_data, 1)
-long_data = np.flip(long_data, 1)
-```
-
-But enough of that now, let's start using the package.
+This doesn't affect on how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. But enough about that for now, let's start using the package!
 
 If we need to find an appropriate precipitation threshold, we can create a histogram from the `precip_data` to aid in finding a precipitation threshold.
 ```python
@@ -134,6 +126,13 @@ np.save('tracked_storms_1996.npy', tracked_storms)
 Let's load the result of the calculation above to save time.
 ```python
 tracked_storms = np.load('tutorial_data/tracked_storms_1996.npy', allow_pickle=True)
+```
+
+And give our data a flip for practice.
+```python
+precip_data = np.flip(precip_data, 1)
+lat_data = np.flip(lat_data, 1)
+long_data = np.flip(long_data, 1)
 ```
 
 Now, we can use `storms` again for a sample plot of our results.
