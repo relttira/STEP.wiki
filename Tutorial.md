@@ -25,7 +25,7 @@ Next, move the tutorial's precipitation data to our project's directory. Once we
 precip_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
 ```
 
-# With our previously defined precipitation threshold, we can use Numpy to help us remove the data we don't wish to use in our calculations.
+With our previously defined precipitation threshold, we can use Numpy to help us remove the data we don't wish to use in our calculations.
 ```python
 data_with_threshold = np.where(precip_data < THRESHOLD, 0, precip_data)
 ```
