@@ -1,11 +1,5 @@
 ## Methodology
 
-It is highly recommended that you review either this methodology or the [original publication](https://geosci.uchicago.edu/~moyer/MoyerWebsite/Publications/Papers/Changes_Spatio-temporal_Precipitation_patterns.pdf) and its supplemental materials before use. Both the identification and tracking algorithms require highly sensitive user-specified parameters, and reviewing these materials -- particularly the "Usage Notes" associated with each algorithm **<okay but where are these??>**-- will help you achieve optimal results more quickly.
-
-Please also see the associated paper for further information regarding reasoning behind these steps and the mathematics used herein. -- **<is this different from the original publication mentioned in the previous paragraph?>**
-
-UPDATE
-
 ### Identification
 
 Identification of individual storms within each time slice is computed as follows in both high-level overview form and an implementation outline that closely follows the numbered steps in the code released to aid in understanding. Following these are some quick tips compiled for ease of use when getting started with the algorithm and making sense of its results!
