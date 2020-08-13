@@ -127,20 +127,12 @@ Let's load the result of the calculation above to save time.
 ```python
 tracked_storms = np.load('tutorial_data/tracked_storms_1996.npy', allow_pickle=True)
 ```
-
-And give our data a flip for practice.
-```python
-precip_data = np.flip(precip_data, 1)
-lat_data = np.flip(lat_data, 1)
-long_data = np.flip(long_data, 1)
-```
-
 Now, we can use `storms` again for a sample plot of our results.
 ```python
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
-Just for practice, let's flip our data.
+Just for practice, let's give our data a flip.
 tracked_storms = np.flip(tracked_storms, 1)
 lat_data = np.flip(lat_data, 1)
 trimmed_data = np.flip(trimmed_data, 1)
