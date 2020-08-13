@@ -146,7 +146,9 @@ If we wish to plot over a map, we can do so in using the example function given 
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
 
-Now, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. 
+Lastly, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. 
 ```python
 storm_chars = qu.quantify(tracked_storms, precip_data, lat_data, long_data, 3, 16)
 ```
+
+Hope that helps!
