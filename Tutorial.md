@@ -12,7 +12,7 @@ import visualization as viz
 from examples import plot_with_map as map_plot
 import quantification as qu
 from skimage import draw
-import tracking as tr`
+import tracking as tr
 ```
 
 Next, place `STEP/example_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
