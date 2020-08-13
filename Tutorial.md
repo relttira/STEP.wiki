@@ -1,7 +1,7 @@
 Welcome to the STEP tutorial! 
 
-
-`import copy
+```python
+import copy
 import identification as idf
 import matplotlib.pyplot as plt
 import netCDF4 as nc
@@ -11,7 +11,7 @@ from examples import plot_with_map as map_plot
 import quantification as qu
 from skimage import draw
 import tracking as tr`
-
+```
 
 """
 Here we give some package use examples to help get the user get started. Please see the README and function docstrings 
