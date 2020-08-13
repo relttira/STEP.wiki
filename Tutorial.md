@@ -22,7 +22,7 @@ precip_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
 
 If we need to find an appropriate precipitation threshold, we can create a histogram from the `precip_data` to aid in finding a precipitation threshold.
 ```python
-viz.histogram(precip_data, 3, (0, 2))
+viz.histogram(precip_data, 3, (0, 2), 'show')
 ```
 
 Let's use 0.6.
