@@ -2,7 +2,7 @@
 
 ### Identification
 
-Identification of individual storms within each time slice is computed as follows in both high-level overview form and an implementation outline that closely follows the numbered steps in the code released to aid in understanding. Following these are some quick tips compiled for ease of use when getting started with the algorithm and making sense of its results!
+Identification of individual storms within each time slice is computed as follows in high-level overview form.
 
 #### Algorithm Overview
 
@@ -19,9 +19,7 @@ Identification of individual storms within each time slice is computed as follow
 
 ### Tracking
 
-Once the rainstorm segments for all time slices are identified, we link them through consecutive time steps to form rainstorm events evolving over time. The tracking of storm events is computed as follows, once again in both high-level overview form and an implementation outline that closely follows the numbered steps in the code released.
-
-CHANGE TO FOLLOWS COMMENTS PROVIDED IN PACKAGE
+Once the rainstorm segments for all time slices are identified, we link them through consecutive time steps to form rainstorm events evolving over time. The tracking of storm events is computed as follows in high-level overview form.
 
 #### Algorithm Overview
 
@@ -51,15 +49,14 @@ Due to the nature of the double summation, a vectorized solution is crucial here
  8. Compute the exponential involving *phi* element-wise on the array of distances.
  9. Compute the element-wise multiplication of this resulting array with the array of multiplied, relative weights.
  10. The summation of this array gives the *similarity measure* of the two storms.
-
-CHANGE AND ADD HIGH LEVEL OVERVIEW
  
 ### Physical Characteristics
  
  Once rainstorm events have been tracked through time, we are able to characterize each individual rainstorm event with four metrics: duration, size, mean intensity, and central location. These are computed as follows.
  
-#### Algorithm Overviews (and Code Outlines)
+#### Algorithm Overviews
 No explicit code outlines are given for this section, since the overviews virtually act as such. For more information on the implementation, see `quantification.py`.
+
 ##### Duration
  - Create a new dictionary.
  - Find all the storms in the tracked storm data.
@@ -73,7 +70,8 @@ No explicit code outlines are given for this section, since the overviews virtua
  - For each key, value pair in the dictionary:
 	1. If the key isn't the background:
 		1. Set the value found at [*key*] of the array to the key's value in the dictionary.
- - Multiply each value of the array to be returned by the time interval. 
+ - Multiply each value of the array to be returned by the time interval.
+
 ##### Size
  - Create an array with dimensions *number of time slices **x** number of storms*.
  - For each time slice:
@@ -82,6 +80,7 @@ No explicit code outlines are given for this section, since the overviews virtua
 		1. Compute the number of grid cells belonging to it.
 		2. Place this result at the corresponding [*time*][*storm*] location in the array.
  - Multiply the number of grid cells by the specified grid cell size for the data.
+
 ##### Average intensity
  - Create an array with dimensions *number of time slices **x** number of storms*.
  - For each time slice:
@@ -90,6 +89,7 @@ No explicit code outlines are given for this section, since the overviews virtua
 		1. Find and sum the precipitation belonging to the storm in the current time slice.
 		2. Find the storm's average precipitation in this time slice.
 		3.  Place this result at the corresponding [*time*][*storm*] location in the array.
+
 ##### Central location
  1. Create an array with dimensions *number of time slices **x** number of storms* to store the results of our computations, but of type object to allow us to store an array in each cell.
  2. Create arrays of x, y, and z values corresponding to the latitude and longitude data converted into the Cartesian grid in R<sup>3</sup>.
