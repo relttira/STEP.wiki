@@ -4,7 +4,7 @@ The novel algorithms provided in the package are given here in high-level overvi
 
 ### Identification
 
-Identification of individual storms within each time slice is computed as follows.
+The identification of individual storms within each time slice is computed as follows.
 
 #### Algorithm Overview
 
@@ -34,7 +34,7 @@ Once the rainstorm segments for all time slices are identified, we link them thr
 
 #### Similarity Measure Overview
 
-The implementation of the similarity measure calculation is a very technical and largely unintuitive one. For this reason, please also see the extensive comments provided in `tracking.py`. As is suggested there, working through a small example will likely be very helpful in understanding not only the specific implementation, but the idea behind it as well.
+While the majority of the calculations integral to tracking storms are relatively well-known, the algorithm for computing the proposed *similarity measure* computation is a very technical and largely unintuitive one. For this reason, please also see the extensive comments provided in the implementation in `tracking.py`. As is suggested there, working through a small example will likely be very helpful in understanding not only this specific implementation, but the idea behind it as well.
 
 ***
 
