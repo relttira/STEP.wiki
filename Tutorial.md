@@ -125,12 +125,12 @@ long_data = data['XLONG'][:]
 
 If we wish to plot over a map, the user can do so in a similar fashion to the example function given below. 
 
-As it turns out, the precipitation data and corresponding lat/long data are south to north on the y axis, so when plotted on a map with this orientation, the y axis must be inverted.
+As it turns out, the precipitation data and corresponding lat/long data are given south to north on the y axis, so when plotted on a map with this orientation, the y axis must be inverted.
 ```python
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
 
-Now we can also compute characteristics of these storms by supplying some additional information about the tutorial data. Since the central location also depends on lat/long data, we must interpret these results with the orientation of our plot over a map in mind.
+Now, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. Since the central location also depends on lat/long data, we must interpret these results with the orientation of our plot over a map in mind.
 ```python
 storm_chars = qu.quantify(tracked_storms, precip_data, lat_data, long_data, 3, 16)
 ```
