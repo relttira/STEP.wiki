@@ -146,7 +146,7 @@ Now we can plot over a map!
 map_plot.storms_with_map(tracked_storms, 'Tracked Storms with Map 1996', lat_data, long_data, 1)
 ```
 
-Lastly, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. But remember, 
+Lastly, we can also compute characteristics of these storms by supplying some additional information about the tutorial data to `quantify`. Good thing we flipped our trimmed precipitation data too.
 ```python
 storm_chars = qu.quantify(tracked_storms, trimmed_data, lat_data, long_data, 3, 16)
 ```
