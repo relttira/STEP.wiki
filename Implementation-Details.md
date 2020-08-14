@@ -13,7 +13,7 @@ Divide the precipitation field at each time step into individual storms by calli
 `identify` returns an array of time slice maps with the dimensions of `data` containing individual storms labeled sequentially in each time slice.
 
 #### Tips
- - When choosing a structural set for the associated morphological operations, it is highly likely that a disk of a particular radius should be used, as this structure ensures that a point in any direction from the segment being eroded or dilated has equal chance of either. For more on creating a structural set, see the usage introduction `introduction.py` accompanying the package.
+ - When choosing a structural set for the associated morphological operations, it is highly likely that a disk of a particular radius should be used, as this structure ensures that a point in any direction from the segment being eroded or dilated has equal chance of either. For more on creating a structural set, see the [Tutorial](https://github.com/relttira/STEP/wiki/Tutorial).
  - Since both erosion and dilation use the same structure, an increase in the structure's size will likely lead to fewer large storms (since more of the map is being eroded) and greater connections between storms (as more storms will likely be connected in almost-connected component labeling). Likewise, a decrease in size adds up to more large storms and less connection between non-contiguous regions.
  - Also, for this reason, keep in mind that pursuing a particular connection (or lack thereof) in one portion of a map may lead to drastic changes not only with regards to other regions in the same time slice, but for the entire length of the run due to the structure's universal use.
 
