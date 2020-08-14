@@ -41,14 +41,14 @@ While the majority of the calculations integral to tracking storms are relativel
 Due to the nature of the double summation, a vectorized solution is crucial here, though enormously memory heavy. Thus, in order to minimize this issue while maintaining some speed, the *similarity measure* is computed involving the union of cell locations in the two storms, since overlapping cells have no effect on similarity. This of course will lead to greater memory usage when there is no overlap, but has had a significantly positive effective when there is some and storms are very large, since this is where computation is normally derailed with a more straightforward implementation. 
 
  1. For each of the two storms, compute the relative weight for each grid cell, preserving the shape of the array.
- 2. Again for each, find the coordinates of the non-zero precipitation data corresponding to each storm and compute their union, as overlapping cells will not effect our result.
+ 2. Again for each, find the coordinates of the non-zero precipitation data corresponding to each storm and compute their union, since overlapping cells will not effect our result.
  3. Reshape the location arrays into 1d arrays and compute their union.
  4. Place these coordinates in identical 1d arrays.
- 5. Create two new arrays of weights, where each weight is added to the array only if its coordinates exist in the union of coordinates and placed where those coordinates exist the union of coordinates.
+ 5. Create two new arrays of weights, where each weight is added to the array only if its coordinates exist in the union of coordinates and placed where those coordinates exist in the union of coordinates.
  6. Reshape both arrays of weights into 1d arrays, one as a column and one as a row, and compute their matrix multiplication.
  7. Similarly, compute the distances between each pair of coordinates in the coordinate arrays. 
  *(We now have two arrays where the distance between each relevant cell pairing of the two storms in the array of multiplied, relative weights can be found at the same location in the distance array.)*
- 8. Compute the exponential involving *phi* element-wise on the array of distances.
+ 8. Compute the element-wise exponential involving *phi* on the array of distances.
  9. Compute the element-wise multiplication of this resulting array with the array of multiplied, relative weights.
  10. The summation of this array gives the *similarity measure* of the two storms.
  
