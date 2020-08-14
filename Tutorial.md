@@ -15,7 +15,7 @@ from skimage import draw
 import tracking as tr
 ```
 
-Next, place `STEP/example_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
+Next, place `STEP/tutorial_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
 ```python
 precip_data = np.load('tutorial_files/precip_1996.npy', allow_pickle=True)
 ```
