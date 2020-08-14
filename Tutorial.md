@@ -91,7 +91,7 @@ To see the results of our work, we can use the visualization function `storms`, 
 cmap = plt.get_cmap('hsv')
 ```
 
-Again, let's provide a title, a start time, and we'll just show the image again.
+Let's provide a title, a start time, and we'll just show the images again.
 ```python
 viz.storms(labeled_maps, cmap, 'Identified Storms 1996', 1, show_save='show')
 ```
