@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import netCDF4 as nc
 import numpy as np
 import visualization as viz
-from examples import plot_with_map as map_plot
+from tutorial_files import plot_with_map as map_plot
 import quantification as qu
 from skimage import draw
 import tracking as tr
@@ -17,12 +17,12 @@ import tracking as tr
 
 Next, place `STEP/example_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
 ```python
-precip_data = np.load('tutorial_data/precip_1996.npy', allow_pickle=True)
+precip_data = np.load('tutorial_files/precip_1996.npy', allow_pickle=True)
 ```
 
 We can also read-in data from an .nc file like so. In this case, we extract the corresponding latitude and longitude data.
 ```python
-file = 'tutorial_data/lat_long_1996.nc'
+file = 'tutorial_files/lat_long_1996.nc'
 data = nc.Dataset(file)
 lat_data = data['XLAT'][:]
 long_data = data['XLONG'][:]
@@ -125,7 +125,7 @@ np.save('tracked_storms_1996.npy', tracked_storms)
 
 Let's load the result of the calculation above to save time.
 ```python
-tracked_storms = np.load('tutorial_data/tracked_storms_1996.npy', allow_pickle=True)
+tracked_storms = np.load('tutorial_files/tracked_storms_1996.npy', allow_pickle=True)
 ```
 Now, we can use `storms` again for a sample plot of our results.
 ```python
