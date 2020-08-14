@@ -1,6 +1,6 @@
 ## Implementation Details
 
-This section of the wiki describes and documents the algorithms central to the package –– *[identification](https://github.com/relttira/STEP/wiki/Implementation-Details#identification)*, *[tracking](https://github.com/relttira/STEP/wiki/Implementation-Details#tracking)*, and *[quantification](https://github.com/relttira/STEP/wiki/Implementation-Details#quantification)*.
+This section of the wiki describes and documents the functions central to the package –– *[identification](https://github.com/relttira/STEP/wiki/Implementation-Details#identification)*, *[tracking](https://github.com/relttira/STEP/wiki/Implementation-Details#tracking)*, *[quantification](https://github.com/relttira/STEP/wiki/Implementation-Details#quantification)*, and *[visualization](https://github.com/relttira/STEP/wiki/Implementation-Details#visualization)*.
 ### Identification
 
 Divide the precipitation field at each time step into individual storms by calling `identify` .
