@@ -1,6 +1,6 @@
 ## Methodology
 
-The novel algorithms provided in the package are given here in high-level overview form. For detailed implementation outlines, please see the extensive comments provided in the associated files `identification.py`, `tracking.py`, and `quantification.py`. For more information on the plotting functions, see `visualization.py`.
+The novel algorithms provided in the package are given here in high-level overview form. For detailed implementation outlines, please see the comments provided in the associated files `identification.py`, `tracking.py`, and `quantification.py`. For more information on the plotting functions, see `visualization.py`.
 
 ### Identification
 
