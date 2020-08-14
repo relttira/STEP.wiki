@@ -29,12 +29,12 @@ long_data = data['XLONG'][:]
 ```
 
 Before we move on, it's important to get a good idea of the geographical orientation of our data.  If we take a look at the latitude and longitude data, we'll find that our precipitation is situated in and around the United States and Canada. Importantly though, both are given with the common orientation:
-| |  |  |  |  |
-|-- |--|--|--|--|
-| |  | South |  |
-| | West |  | East |
-| |  | North |  |
-| |  |  |  |  |
+|  |  |  |  |  |
+|--|--|--|--|--|
+|  |  | South |  |
+|  | West |  | East |
+|  |  | North |  |
+|  |  |  |  |  |
 
 This doesn't affect how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. But enough about that for now, let's start using the package!
 
