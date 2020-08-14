@@ -96,7 +96,7 @@ Let's provide a title, a start time, and we'll just show the images again.
 viz.storms(labeled_maps, cmap, 'Identified Storms 1996', 1, show_save='show')
 ```
 
-To save the result as a handy Numpy array, we can use Numpy save
+To save the result as a handy Numpy array, we can use Numpy `save`.
 ```python
 np.save('labeled_maps.npy', labeled_maps)
 ```
@@ -113,7 +113,7 @@ id_result = copy.deepcopy(labeled_maps)
 
 We can track storms by supplying the necessary data and user-specified values –– again, see [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on this.
 
-If we're still figuring out the optimal parameter values for our data, we can turn `test` on, which prints information about the decisions the algorithm is making, which in turn can help us tune our parameters. *Note, the result of this calculation is provided below, so the user does not have to wait, since storm tracking is very computationally expensive and will take a good while.*
+If we're still figuring out the optimal parameter values for our data, we can turn `test` on, which prints information about the decisions the algorithm is making, which in turn can help us tune our parameters. *Note, the result of this calculation is provided below so the user doesn't have to wait, since storm tracking is very computationally expensive and will take a good while.*
 ```python
 tracked_storms = tr.track(labeled_maps, precip_data, 0.7, 0.003, 18.6, test=True)
 ```
