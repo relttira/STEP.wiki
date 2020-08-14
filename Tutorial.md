@@ -36,7 +36,7 @@ Before we move on, it's important to get a good idea of the geographical orienta
 | |  | North |  |
 | |  |  |  |  |
 
-This doesn't affect on how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. But enough about that for now, let's start using the package!
+This doesn't affect how we use STEP, but it's important to know when computing the central location of each storm and visualizing our results. But enough about that for now, let's start using the package!
 
 If we need to find an appropriate precipitation threshold, we can create a histogram from the `precip_data` to aid in finding a precipitation threshold.
 ```python
