@@ -75,7 +75,7 @@ struct[rr, cc] = 1
 ```
 
 The algorithms take 3D (Time x Rows x Cols) arrays, so if we have a 2D array, we need to reshape it to include a phony
-third dimension; we'll be fine without doing so here though.
+time dimension; we'll be fine without doing so here though.
 ```python
 if trimmed_data.ndim == 2:
    trimmed_data = trimmed_data.reshape(1, trimmed_data.shape[0], trimmed_data.shape[1])
