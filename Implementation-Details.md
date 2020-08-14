@@ -78,7 +78,7 @@ To visualize the results of the identification and tracking algorithms and the a
 
 ***
 
-`show_save_intensities` produces an intensity plot for data containing precipitation intensities through time. A PNG image of each time slice is produced as well as a GIF of all time slices. All PNG's can be shown and saved, and the GIF can only be saved. 
+`intensities` produces an intensity plot for data containing precipitation intensities through time. A PNG image of each time slice is produced as well as a GIF of all time slices. All PNG's can be shown and saved, and the GIF can only be saved. 
 
 - `data`: the storm data to be plotted, given as an array of dimensions *Time x Rows x Cols* containing precipitation data. To plot precipitation in a single time slice, reshape the array to dimensions (1, Rows, Cols).  
 - `colormap`: the colormap given to the precipitation data, given as a LinearSegmentedColormap used by Matplotlib.
@@ -88,17 +88,17 @@ To visualize the results of the identification and tracking algorithms and the a
 - `show_save`: *(as above)*
 - `dpi`: the resolution in dots per inch, given as integer. The default value is 300.
 
-`show_save_intensities` returns None.
+`intensities` returns None.
 
 ***
 
-`show_save_storms` produces a plot for data containing labeled storms, where each label is plotted to the same color throughout time slices. The plot also displays the number of the current time slice and optionally ticks corresponding to array indices for testing purposes.
+`storms` produces a plot for data containing labeled storms, where each label is plotted to the same color throughout time slices. The plot also displays the number of the current time slice and optionally ticks corresponding to array indices for testing purposes.
 - `data`: the storm data to be plotted, given as an array of dimensions *Time x Rows x Cols* containing labeled storms (fully-identified, tracked, or otherwise). To plot storms in a single time slice, reshape the array to dimensions (1, Rows, Cols).  
 - `colors`: the colormap given to the storm labels. If `colors` is a LinearSegmentedColormap from Matplotlib, each label is given a unique color (when a cyclic colormap is not given), though color differentiation may suffer with longer runs. If colors is a Python list of HEX color codes (e.g. `'#FF0000'`), labels are mapped by cycling through the list as a ListedColormap, which can lead to unfortunate color collisions. 
 - Parameters `title`, `start_time`, `show_save`, and `dpi` are as above.
 - `ticks`: the toggle for including ticks in the plot, given as a boolean. The default value is False and turning on ticks stops the current time slice from being displayed to avoid overlap.
 
-`show_save_storms` returns None.
+`storms` returns None.
 
 #### Tips
 
