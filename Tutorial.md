@@ -118,15 +118,16 @@ If we're still figuring out the optimal parameter values for our data, we can tu
 tracked_storms = tr.track(labeled_maps, precip_data, 0.7, 0.003, 18.6, test=True)
 ```
 
-Once again we can save this if we're happy with the result –– this is probably a good idea. 
+If we've decided to track the storms, we can save this if we're happy with the result –– this is probably a good idea. 
 ```python
 np.save('tracked_storms_1996.npy', tracked_storms)
 ```
 
-Let's load the result of the calculation above to save time.
+Otherwise, let's load the result of the calculation above to save time.
 ```python
 tracked_storms = np.load('tutorial_files/tracked_storms_1996.npy', allow_pickle=True)
 ```
+
 Now, we can use `storms` again for a sample plot of our results.
 ```python
 viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
