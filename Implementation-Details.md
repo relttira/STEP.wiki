@@ -1,6 +1,7 @@
 ## Implementation Details
 
 This section of the wiki describes and documents the functions central to the package –– *[identification](https://github.com/relttira/STEP/wiki/Implementation-Details#identification)*, *[tracking](https://github.com/relttira/STEP/wiki/Implementation-Details#tracking)*, *[quantification](https://github.com/relttira/STEP/wiki/Implementation-Details#quantification)*, and *[visualization](https://github.com/relttira/STEP/wiki/Implementation-Details#visualization)*.
+
 ### Identification
 
 Divide the precipitation field at each time step into individual storms by calling `identify` .
@@ -60,7 +61,7 @@ Quantitatively describe individual storms in terms of duration, size, mean inten
  - Excluding duration, if a storm is not present in a time slice, its metrics in that time slice will be reported as 0. 
  - To interpret results of the central location calculation, the user must familiarize themselves with the latitude and longitude data associated with the tracking results and its orientation. Furthermore, producing an intensity plot will also be of great help. With these in hand, one may interpret the results of this calculation similarly to a traditional center of mass calculation (or the like), where positive values for both dimensions correspond to positive shifts away from an unweighted center in terms of latitude and longitude towards areas with more precipitation.
 
-### Plotting
+### Visualization
 
 To visualize the results of the identification and tracking algorithms and the associated precipitation data, or produce a histogram depicting the frequency of precipitation values, the following can be called.
 
