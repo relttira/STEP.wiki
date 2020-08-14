@@ -54,7 +54,7 @@ Due to the nature of the double summation, a vectorized solution is crucial here
  
 ### Physical Characteristics
  
-Once rainstorm events have been tracked through time, we are able to characterize each individual rainstorm event with four metrics: duration, size, mean intensity, and central location. In the case of central location, be sure to review its explanation in the original publication and the usage tips given in the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details#identification).
+Once rainstorm events have been tracked through time, we are able to characterize each individual rainstorm event with four metrics: duration, size, mean intensity, and central location. In the case of central location, be sure to review its explanation in the [original publication](https://geosci.uchicago.edu/~moyer/MoyerWebsite/Publications/Papers/Changes_Spatio-temporal_Precipitation_patterns.pdf) and the usage tips given in the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details#identification).
 
 #### Duration
  - Create a new dictionary.
