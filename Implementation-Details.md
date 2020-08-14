@@ -96,7 +96,7 @@ To visualize the results of the identification and tracking algorithms and the a
 - `data`: the storm data to be plotted, given as an array of dimensions *Time x Rows x Cols* containing labeled storms (fully-identified, tracked, or otherwise). To plot storms in a single time slice, reshape the array to dimensions (1, Rows, Cols).  
 - `colors`: the colormap given to the storm labels. If `colors` is a LinearSegmentedColormap from Matplotlib, each label is given a unique color (when a cyclic colormap is not given), though color differentiation may suffer with longer runs. If colors is a Python list of HEX color codes (e.g. `'#FF0000'`), labels are mapped by cycling through the list as a ListedColormap, which can lead to unfortunate color collisions. 
 - Parameters `title`, `start_time`, `show_save`, and `dpi` are as above.
-- `ticks`: the toggle for including ticks in the plot, given as a boolean. The default value is False. *Note: ticks and display of the current time slice may overlap in the preview shown, but will not in the saved image.*
+- `ticks`: the toggle for including ticks in the plot, given as a boolean. The default value is False and turning on ticks stops the current time slice from being displayed to avoid overlap.
 
 `show_save_storms` returns None.
 
