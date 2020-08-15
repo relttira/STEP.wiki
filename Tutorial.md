@@ -11,7 +11,7 @@ And a file `tutorial.py`.
 $ touch tutorial.py
 ```
 
-Next we'll place the `tutorial_files` directory in `step_tutorial` and open open `tutorial.py` in our favorite code editor.
+Next we'll place the `tutorial_files` directory in `step_tutorial` and open up `tutorial.py` in our favorite code editor.
 
 To begin, let's import STEP and some additional dependencies we'll need.
 ```python
