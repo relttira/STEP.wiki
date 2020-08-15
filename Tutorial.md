@@ -1,7 +1,20 @@
 Welcome to the STEP tutorial! Here we give some examples of how to use the package to help users get started. Please see the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on function specifics and some general usage tips.
 
 
-First, let's import STEP and some additional dependencies we'll need. (Obviously update below)
+First, let's create a new project directory.
+```bash
+mkdir step_tutorial
+```
+
+And a file `tutorial.py`.
+```bash
+touch tutorial.py
+```
+
+
+
+
+Now let's import STEP and some additional dependencies we'll need. (Obviously update below)
 ```python
 from step import identification as idf
 from step import quantification as qu
