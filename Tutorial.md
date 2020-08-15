@@ -167,12 +167,12 @@ storm_chars = qu.quantify(tracked_storms, trimmed_data, lat_data, long_data, 3, 
 
 Now that we have the quantification results, to view the associated metrics for the storm labeled 2, we can index the tuple returned by `quantify`.
 
-To view the duration of storm 2, we just have to specify the duration array and the storm label.
+To view the duration of storm 2, we just have to specify the duration metric and the storm label.
 ```python
 print(f'Duration: {storm_chars[0][2]}')
 ```
 
-And to view its size, average intensity, and central location in time slice 3, we just have to specify each of the metric, the time slice, and the storm and of interest.
+To view its size, average intensity, or central location in time slice 3, we just have to specify the metric, time slice, and storm of interest.
 ```python
 print(f'Size: {storm_chars[1][3][2]}')
 print(f'Intensity: {storm_chars[2][3][2]}')
