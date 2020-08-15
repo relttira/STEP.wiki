@@ -115,7 +115,7 @@ We can track storms by supplying the necessary data and user-specified values �
 
 If we're still figuring out the optimal parameter values for our data, we can turn `test` on, which prints information about the decisions the algorithm is making, which in turn can help us tune our parameters. *Note, the result of this calculation is provided below so the user doesn't have to wait, since storm tracking is very computationally expensive and will take a good while.*
 ```python
-tracked_storms = tr.track(labeled_maps, precip_data, 0.7, 0.003, 18.6, test=True)
+tracked_storms = tr.track(labeled_maps, trimmed_data, 0.7, 0.003, 18.6, test=True)
 ```
 
 If we've decided to track the storms, we can save this if we're happy with the result –– this is probably a good idea. 
