@@ -165,4 +165,17 @@ Lastly, we can also compute characteristics of these storms by supplying some ad
 storm_chars = qu.quantify(tracked_storms, trimmed_data, lat_data, long_data, 3, 16)
 ```
 
+Now that we have the quantification results, to view the associated metrics for the storm labeled 2, we can index the tuple.
+
+To view the duration of storm 2, we just have to specify the duration array and the storm label. For more information, see the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details).
+```python
+print(f'Duration: {storm_chars[2]}')
+```
+
+And to view its size, average intensity, and central location in time slice 3, we just have to specify each of the metric, the time slice, and the storm and of interest.
+```python
+print(f'Size: {storm_chars[1][3][2]}')
+print(f'Intensity: {storm_chars[1][3][2]}')
+print(f'Central location: {storm_chars[1][3][2]}')
+```
 Hope this helps!
