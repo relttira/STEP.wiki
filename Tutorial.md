@@ -3,18 +3,17 @@ Welcome to the STEP tutorial! Here we give some examples of how to use the packa
 
 First, let's create a new project directory.
 ```bash
-mkdir step_tutorial
+$ mkdir step_tutorial
 ```
 
 And a file `tutorial.py`.
 ```bash
-touch tutorial.py
+$ touch tutorial.py
 ```
 
+Next we'll place the `tutorial_files` directory in `step_tutorial` and open open `tutorial.py` in our favorite code editor.
 
-
-
-Now let's import STEP and some additional dependencies we'll need. (Obviously update below)
+To begin, let's import STEP and some additional dependencies we'll need.
 ```python
 from step import identification as idf
 from step import quantification as qu
@@ -29,7 +28,7 @@ from tutorial_data import plot_with_map as map_plot
 from skimage import draw
 ```
 
-Next, place `STEP/tutorial_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
+Once we've done this, we can load in the precipitation data as shown below.
 ```python
 precip_data = np.load('tutorial_files/precip_1996.npy', allow_pickle=True)
 ```
