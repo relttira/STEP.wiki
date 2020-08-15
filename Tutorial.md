@@ -1,7 +1,7 @@
 Welcome to the STEP tutorial! Here we give some examples of how to use the package to help users get started. Please see the [Implementation Details](https://github.com/relttira/STEP/wiki/Implementation-Details) for more on function specifics and some general usage tips.
 
 
-First, let's go ahead and import STEP. (Obviously update below)
+First, let's import STEP and some additional dependencies we'll need. (Obviously update below)
 ```python
 from step import identification as idf
 from step import quantification as qu
@@ -12,7 +12,7 @@ import copy
 import matplotlib.pyplot as plt
 import netCDF4 as nc
 import numpy as np
-from examples import plot_with_map as map_plot
+from tutorial_data import plot_with_map as map_plot
 from skimage import draw
 ```
 
