@@ -57,12 +57,12 @@ If we want, we can see and save a plot of the precipitation intensities using th
 
 Let's go with this one!
 ```python
-cmap = plt.get_cmap('gnuplot').reversed()
+colormap = plt.get_cmap('gnuplot').reversed()
 ```
 
 Now that we're all set to plot, let's specify a title, unit, and start time. Also, let's just show the image for now.
 ```python
-viz.intensities(precip_data, cmap, 'Precipitation Intensities 1996',
+viz.intensities(precip_data, colormap, 'Precipitation Intensities 1996',
                            'mm (3h\N{SUPERSCRIPT MINUS}\N{SUPERSCRIPT ONE})', start_time=1, show_save='show')
 ```
 
@@ -88,12 +88,12 @@ labeled_maps = idf.identify(trimmed_data, struct)
 
 To see the results of our work, we can use the visualization function `storms`, but first let's try a different colormap.
 ```python
-cmap = plt.get_cmap('hsv')
+colormap = plt.get_cmap('hsv')
 ```
 
 Let's provide a title, a start time, and we'll just show the images again.
 ```python
-viz.storms(labeled_maps, cmap, 'Identified Storms 1996', 1, show_save='show')
+viz.storms(labeled_maps, colormap, 'Identified Storms 1996', 1, show_save='show')
 ```
 
 To save the result as a handy Numpy array, we can use Numpy `save`.
@@ -130,7 +130,7 @@ tracked_storms = np.load('tutorial_files/tracked_storms_1996.npy', allow_pickle=
 
 Now, we can use `storms` again for a sample plot of our results.
 ```python
-viz.storms(tracked_storms, cmap, 'Tracked Storms 1996', 1, show_save='show')
+viz.storms(tracked_storms, colormap, 'Tracked Storms 1996', 1, show_save='show')
 ```
 
 If we wish to plot over a map, we can do so using a function like the example one used below. 
