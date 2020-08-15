@@ -24,7 +24,7 @@ import copy
 import matplotlib.pyplot as plt
 import netCDF4 as nc
 import numpy as np
-from tutorial_data import plot_with_map as map_plot
+from tutorial_files import plot_with_map as map_plot
 from skimage import draw
 ```
 
