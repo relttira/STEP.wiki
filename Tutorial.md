@@ -175,7 +175,7 @@ print(f'Duration: {storm_chars[2]}')
 And to view its size, average intensity, and central location in time slice 3, we just have to specify each of the metric, the time slice, and the storm and of interest.
 ```python
 print(f'Size: {storm_chars[1][3][2]}')
-print(f'Intensity: {storm_chars[1][3][2]}')
-print(f'Central location: {storm_chars[1][3][2]}')
+print(f'Intensity: {storm_chars[2][3][2]}')
+print(f'Central location: {storm_chars[3][3][2]}')
 ```
 Hope this helps!
