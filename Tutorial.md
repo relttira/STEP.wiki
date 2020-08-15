@@ -3,16 +3,17 @@ Welcome to the STEP tutorial! Here we give some examples of how to use the packa
 
 First, let's go ahead and import STEP. (Obviously update below)
 ```python
+from step import identification as idf
+from step import quantification as qu
+from step import tracking as tr
+from step import visualization as viz
+
 import copy
-import identification as idf
 import matplotlib.pyplot as plt
 import netCDF4 as nc
 import numpy as np
-import visualization as viz
-from tutorial_files import plot_with_map as map_plot
-import quantification as qu
+from examples import plot_with_map as map_plot
 from skimage import draw
-import tracking as tr
 ```
 
 Next, place `STEP/tutorial_files` in our project's directory. Once we've done this, we can load in the precipitation data as shown below.
