@@ -11,7 +11,7 @@ And a file `tutorial.py`.
 $ touch tutorial.py
 ```
 
-Next, download the [`tutorial_files`](https://www.dropbox.com/sh/squmdcmwtuprmh8/AAAwIlE6yn5gTItx54i0xjJza?dl=0) directory, place it in `step_tutorial`, and open up `tutorial.py` in our favorite code editor.
+Next, we'll download the [`tutorial_files`](https://www.dropbox.com/sh/squmdcmwtuprmh8/AAAwIlE6yn5gTItx54i0xjJza?dl=0) directory, place it in `step_tutorial`, and open up `tutorial.py` in our favorite code editor.
 
 To begin, let's import STEP and some additional dependencies we'll need.
 ```python
