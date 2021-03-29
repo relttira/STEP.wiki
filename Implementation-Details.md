@@ -51,7 +51,7 @@ Quantitatively describe individual storms in terms of duration, size, mean inten
 - `lat_data`: the latitude data corresponding to each [*row*][*col*] location in `tracked_storms`, given as an array of dimensions *1 x Rows x Cols*.  
 - `long_data`: the longitude data corresponding to each [*row*][*col*] location in `tracked_storms`, given as an array of dimensions *1 x Rows x Cols*.  
 - `time_interval`: the period between temporal 'snapshots', given as a float. The user should interpret the duration results in terms of the unit of time that is implied.  
-- `pixel_size`: the length/width one grid cell represents in the data. The user should interpret the size and average intensity results in terms of the unit of distance that is implied squared. 
+- `pixel_size`: the area one grid cell represents in the data. The user should interpret the size and average intensity results in terms of the unit of area that is implied. 
 
 `quantify` returns a tuple of size four containing the duration of each storm, as well as its size, mean intensity, and central location at each time step, in this order.
 
